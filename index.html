@@ -73,15 +73,15 @@
 </head>
 <body>
   <div class="container mt-5">
-    <h1>discord contact form</h1>
+    <h1>Contact form</h1>
     <form onsubmit="sendContact(event)">
       <div class="mb-3">
         <label for="nameInput" class="form-label">Your name</label>
         <input type="text" class="form-control" id="nameInput" required>
       </div>
       <div class="mb-3">
-        <label for="discordInput" class="form-label">Discord username:</label>
-        <input type="text" class="form-control" id="discordInput" required>
+        <label for="discordInput" class="form-label">Mobile Number:</label>
+        <input type="text" pattern="[789][0-9]{9}" class="form-control" id="discordInput" required>
       </div>
       <div class="mb-3">
         <label for="emailInput" class="form-label">Email:</label>
@@ -92,7 +92,7 @@
         <textarea class="form-control" id="messageInput" rows="3" required></textarea>
       </div>
       <button type="submit" class="btn btn-primary">Send message</button>
-      <a href="https://nahuelrodriguez.com" class="btn btn-secondary ms-2">cancel</a>
+      <a href="https://aswinmahesh.us.kg" class="btn btn-secondary ms-2">cancel</a>
     </form>
   </div>
   
@@ -201,7 +201,7 @@
         .then(response => {
           if (response.ok) {
             alert('Mensaje enviado con exito');
-            window.location.href = 'formulario.html';
+            window.location.href = 'index.html';
           } else {
             alert('a sucedio un error desconocido en el servidor.');
           }
