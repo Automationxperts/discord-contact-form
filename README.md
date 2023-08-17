@@ -1,37 +1,79 @@
-## Discord Contact:
-this is a contact form written in html and javascript, where website users can contact the website owner without logging into discord, the form will send everything to a discord webhook with all the data provided by the visitor.
+# Discord Contact Form
 
-![image](https://github.com/nahuel-dev/discord-form-webhook/assets/72772633/221d3f57-d1bf-419d-aee8-bbf081d8d267)
+A simple HTML contact form that collects user information and sends it to a Discord webhook.
 
-The design of the form and the page are inspired by the original design of the discord, this to create a real concept of a discord form and that users are familiar with the concept of discord as well.
+## Overview
 
-## Information:
-This form also collects different user information for analytics and to learn more about your visitors. this can be used by different companies or websites to make cases of statistics of their users by discord.
+This repository contains a single-page contact form that allows website visitors to send messages to a Discord channel without logging in. The form collects user details and automatically posts them to a Discord webhook for easy monitoring and analytics.
 
-![image (2)](https://github.com/nahuel-dev/discord-form-webhook/assets/72772633/25f5f1dd-13cd-49e6-860a-abdab56c82c8)
+## Features
 
-What user information can you collect?:
-- Name
-- Discord username
-- Email address
-- message composed by the user
-- IP Address
-- User Agent
-- Language
-- Browser
-- Operating System
-- GPU Name
-- Date and Time
-- screen resolution
-- device model
-- Cookie ID
+- **No login required** - works in any browser
+- **Collects rich user data** including:
+  - Name
+  - Mobile number (Discord identifier)
+  - Email address
+  - Message text
+  - IP address (via external service)
+  - User agent string
+  - Browser and language
+  - Operating system
+  - GPU information
+  - Date and time of submission
+  - Screen resolution
+  - Device model (detected from user agent)
+  - Cookie ID (for visitor tracking)
+- **Automatic Discord webhook posting** with formatted embed
+- **Single HTML file** - no separate CSS or JavaScript files needed
+- **Bootstrap 5 styling** via CDN for professional appearance
 
-#### Cookie ID:
-The cookie ID function was created to track the visitor on the website, once the form is completed. the cookie is automatically saved in the visitor's browser and then the generated user id is sent to the discord.
+## Project Structure
 
-### 
-### CSS and HTML
-everything is in one html file, so there is no need to create a separate css or javascript file. Just by uploading the file anywhere on the internet or opening it as an .html file, the form will be available to be used, although you can also separate the code and make a cleaner code. feel free to do it
+- `index.html` - The contact form page (single file)
+- `README.md` - Documentation (this file)
+- `LICENSE` - MIT License
 
-I also use a bootstrap css for the design, so that the design looks good and in the form of an official discord design the html file also requests a .css file uploaded to the internet by Bootstrap.
-* File: [Bootstrap CSS](https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css)
+## Setup
+
+1. Download or clone this repository
+2. Open `index.html` in any web browser (or host on any static web server)
+3. No additional setup required - the form is ready to use immediately
+
+## Usage
+
+1. Fill out the contact form with your information
+2. Click "Send message" to submit
+3. The form data is sent to the configured Discord webhook, where it appears in a channel
+
+## Webhook Configuration
+
+The webhook URL is set to `https://discord.com/api/webhooks/1316361150035791942/mWZgzhFpJC-aRA7jbsMCu3JHAqku28JC_q8JalyovFDsOelm3SEyFAtFfaKVHVLgx17m`. 
+
+To change the webhook URL:
+1. Open `index.html` in a text editor
+2. Locate the `webhookUrl` variable in the JavaScript code
+3. Replace the current URL with your desired webhook URL
+4. Save the file and refresh the page
+
+## Collected Information
+
+| Field | Description |
+|-------|-------------|
+| Name | Visitor's name |
+| Discord | Mobile number (used as Discord identifier) |
+| Email | Visitor's email address |
+| Message | Text of the message |
+| IP Address | Visitor's IP address |
+| User Agent | Browser and device user agent string |
+| Language | Browser language setting |
+| Browser | Name of the browser |
+| Operating System | Visitor's operating system |
+| GPU | GPU name reported by WebGL |
+| Date and Time | Timestamp of submission |
+| Screen Resolution | `width x height` of the browser window |
+| Device Model | Detected device model |
+| Cookie ID | Identifier stored in a cookie for visitor tracking |
+
+## Note
+
+This is a single HTML file that can be hosted anywhere. Ensure the webhook URL is valid and the Discord bot has permission to post in the target channel.
