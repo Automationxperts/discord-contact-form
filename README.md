@@ -24,6 +24,12 @@ This repository contains a single-page contact form that allows website visitors
   - Device model (detected from user agent)
   - Cookie ID (for visitor tracking)
 - **Automatic Discord webhook posting** with formatted embed
+- **Inline validation and status feedback** so visitors know what to fix and whether sending worked
+- **Message character counter** with a 1000-character limit
+- **Consent checkbox and privacy note** before personal details are sent
+- **Clear form button** and disabled controls while a message is being sent
+- **Basic spam protection** with an off-screen honeypot field and suppressed Discord mentions
+- **Responsive dark theme** inspired by Discord, with mobile-friendly layout and larger tap targets
 - **Single HTML file** - no separate CSS or JavaScript files needed
 - **Bootstrap 5 styling** via CDN for professional appearance
 
@@ -44,8 +50,11 @@ This repository contains a single-page contact form that allows website visitors
 ## Usage
 
 1. Fill out the contact form with your information
-2. Click "Send message" to submit
-3. The form data is sent to the configured Discord webhook, where it appears in a channel
+2. Accept the consent checkbox to confirm your details will be sent
+3. Click "Send message" to submit
+4. The form data is sent to the configured Discord webhook, where it appears in a channel
+
+The page validates everything in the browser before sending: required fields are highlighted, the first invalid field is focused, and a clear status message explains what happened. While a message is in flight, the send and clear buttons are disabled. A character counter above the send button tracks the message against its 1000-character limit.
 
 ## Webhook Configuration
 
@@ -53,7 +62,7 @@ The webhook URL is set to `https://discord.com/api/webhooks/1316361150035791942/
 
 To change the webhook URL:
 1. Open `index.html` in a text editor
-2. Locate the `webhookUrl` variable in the JavaScript code
+2. Locate the `WEBHOOK_URL` constant in the JavaScript code
 3. Replace the current URL with your desired webhook URL
 4. Save the file and refresh the page
 
