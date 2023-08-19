@@ -6,116 +6,408 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A simple contact form that delivers messages to a Discord webhook without requiring visitors to log in.">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#5865F2">
 
   <title>Discord Contact Form</title>
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
   <style>
+    :root {
+      --discord-blurple: #5865F2;
+      --discord-dark: #2C2F33;
+      --discord-darker: #23272A;
+      --discord-field: #36393F;
+      --discord-text: #F2F3F5;
+      --discord-muted: #B9BBBE;
+    }
+
     body {
-      background-color: #2C2F33;
-      color: #ffffff;
-      font-family: 'Arial', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+      background: radial-gradient(circle at top, #3b3f46 0%, var(--discord-dark) 45%, var(--discord-darker) 100%);
+      color: var(--discord-text);
+      font-family: 'Segoe UI', 'Arial', sans-serif;
       margin: 0;
-      padding: 0;
     }
 
     .container {
-      width: 90%;
-      max-width: 500px;
+      width: 92%;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 0 20px rgba(0, 255, 155, 0.4);
-      border: 1px solid #7289DA;
+      padding: 28px;
+      border-radius: 14px;
+      background-color: rgba(47, 49, 54, 0.96);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(88, 101, 242, 0.35);
+      border: 1px solid #4f545c;
+    }
+
+    .form-header {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .form-header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-header p {
+      color: var(--discord-muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    .form-label {
+      color: var(--discord-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .form-control {
-      background-color: #36393F;
-      color: #ffffff;
-      border: 1px solid #7289DA;
+      background-color: var(--discord-field);
+      color: var(--discord-text);
+      border: 1px solid #202225;
+    }
+
+    .form-control::placeholder {
+      color: #8e9297;
     }
 
     .form-control:focus {
-      box-shadow: none;
-      border-color: #7289DA;
+      background-color: var(--discord-field);
+      color: var(--discord-text);
+      border-color: var(--discord-blurple);
+      box-shadow: 0 0 0 0.2rem rgba(88, 101, 242, 0.25);
+    }
+
+    .was-validated .form-control:invalid:focus {
+      box-shadow: 0 0 0 0.2rem rgba(237, 66, 69, 0.25);
+    }
+
+    .invalid-feedback {
+      color: #F38688;
+    }
+
+    .was-validated .form-check-input:invalid ~ .invalid-feedback {
+      display: block;
+    }
+
+    .form-check-label {
+      color: var(--discord-muted);
+      font-size: 0.85rem;
+    }
+
+    .form-check-input {
+      background-color: var(--discord-field);
+      border-color: #72767d;
+    }
+
+    .form-check-input:checked {
+      background-color: var(--discord-blurple);
+      border-color: var(--discord-blurple);
+    }
+
+    .form-text {
+      color: var(--discord-muted);
     }
 
     .btn-primary {
-      background-color: #7289DA;
-      border-color: #7289DA;
-      transition: background-color 0.3s ease;
+      background-color: var(--discord-blurple);
+      border-color: var(--discord-blurple);
+      font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
     .btn-primary:hover {
-      background-color: #5865F2;
-      border-color: #5865F2;
+      background-color: #4752C4;
+      border-color: #4752C4;
+      transform: translateY(-1px);
     }
 
     .btn-primary:focus {
-      box-shadow: none;
-      border-color: #7289DA;
+      box-shadow: 0 0 0 0.2rem rgba(88, 101, 242, 0.35);
     }
 
-    .btn-primary:active {
-      background-color: #373B3E !important;
-      border-color: #373B3E !important;
+    .btn-primary:disabled {
+      background-color: #4752C4;
+      border-color: #4752C4;
+      opacity: 0.75;
     }
 
-    /* Estilo RGB Cyberpunk */
-    .rgb-cyberpunk {
-      background-color: #2a0080;
-      color: #ff00ea;
-      border-color: #ff00ea;
+    .btn-secondary {
+      background-color: #4f545c;
+      border-color: #4f545c;
     }
 
-    .rgb-cyberpunk:hover {
-      background-color: #5000ff;
-      border-color: #5000ff;
+    .btn-secondary:hover {
+      background-color: #5d6269;
+      border-color: #5d6269;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .status-area {
+      margin-bottom: 18px;
+    }
+
+    .status-area:empty {
+      display: none;
+    }
+
+    .status-area .alert {
+      border: 0;
+      font-size: 0.9rem;
+    }
+
+    .privacy-note {
+      color: var(--discord-muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .site-footer {
+      margin-top: 18px;
+      text-align: center;
+      color: #72767d;
+      font-size: 0.78rem;
+    }
+
+    /* Off-screen honeypot: invisible to people, tempting to bots. */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px;
+      }
+
+      .form-header h1 {
+        font-size: 1.3rem;
+      }
+
+      .form-actions .btn {
+        flex: 1 1 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container mt-5">
-    <h1>Contact form</h1>
+  <main class="container">
+    <header class="form-header">
+      <h1>Discord Contact Form</h1>
+      <p>Send a message straight to our Discord — no login required.</p>
+    </header>
+
     <noscript>
       <div class="alert alert-warning" role="alert">This form requires JavaScript to send your message.</div>
     </noscript>
-    <form id="contactForm" onsubmit="sendContact(event)">
+
+    <div id="formStatus" class="status-area" role="status" aria-live="polite"></div>
+
+    <form id="contactForm" novalidate>
       <div class="mb-3">
         <label for="nameInput" class="form-label">Your name</label>
-        <input type="text" class="form-control" id="nameInput" name="name" maxlength="100" autocomplete="name" required>
+        <input type="text" class="form-control" id="nameInput" name="name" maxlength="100" autocomplete="name" placeholder="Jane Doe" required>
+        <div class="invalid-feedback">Please enter your name.</div>
       </div>
+
       <div class="mb-3">
-        <label for="discordInput" class="form-label">Mobile Number:</label>
-        <input type="tel" pattern="[789][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a 10-digit mobile number starting with 7, 8 or 9" class="form-control" id="discordInput" name="mobile" autocomplete="tel" required>
+        <label for="discordInput" class="form-label">Mobile Number</label>
+        <input type="tel" pattern="[789][0-9]{9}" maxlength="10" inputmode="numeric" title="Enter a 10-digit mobile number starting with 7, 8 or 9" class="form-control" id="discordInput" name="mobile" autocomplete="tel" aria-describedby="mobileHelp" placeholder="9876543210" required>
+        <div id="mobileHelp" class="form-text">10 digits, starting with 7, 8 or 9.</div>
+        <div class="invalid-feedback">Enter a valid 10-digit mobile number.</div>
       </div>
+
       <div class="mb-3">
-        <label for="emailInput" class="form-label">Email:</label>
-        <input type="email" class="form-control" id="emailInput" name="email" autocomplete="email" required>
+        <label for="emailInput" class="form-label">Email</label>
+        <input type="email" class="form-control" id="emailInput" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <div class="invalid-feedback">Please enter a valid email address.</div>
       </div>
+
       <div class="mb-3">
-        <label for="messageInput" class="form-label">Message:</label>
-        <textarea class="form-control" id="messageInput" name="message" rows="3" maxlength="1000" required></textarea>
+        <label for="messageInput" class="form-label">Message</label>
+        <textarea class="form-control" id="messageInput" name="message" rows="4" maxlength="1000" aria-describedby="messageCounter" placeholder="How can we help?" required></textarea>
+        <div class="invalid-feedback">Please enter a message (up to 1000 characters).</div>
+        <div class="d-flex justify-content-end">
+          <small id="messageCounter" class="form-text">0 / 1000</small>
+        </div>
       </div>
-      <button type="submit" class="btn btn-primary">Send message</button>
-      <a href="https://aswinmahesh.us.kg" class="btn btn-secondary ms-2" rel="noopener">Cancel</a>
+
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="consentInput" required>
+        <label class="form-check-label" for="consentInput">
+          I agree that my details above, including my IP address and browser/device information, will be sent to the site owner's Discord.
+        </label>
+        <div class="invalid-feedback">Please confirm before sending.</div>
+      </div>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="websiteInput">Leave this field empty</label>
+        <input type="text" id="websiteInput" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submitButton">Send message</button>
+        <button type="button" class="btn btn-secondary" id="resetButton">Clear</button>
+      </div>
+
+      <p class="privacy-note mt-3 mb-0">
+        Your message is delivered directly to Discord. Technical details (IP address, browser, and device information)
+        are included to help respond and prevent abuse. See the README for the full list of collected fields.
+      </p>
     </form>
-  </div>
-  
+
+    <footer class="site-footer">&copy; 2023 Automation Expert</footer>
+  </main>
+
   <script>
+    // Replace with your own Discord webhook URL (see README).
+    const WEBHOOK_URL = 'https://discord.com/api/webhooks/1316361150035791942/mWZgzhFpJC-aRA7jbsMCu3JHAqku28JC_q8JalyovFDsOelm3SEyFAtFfaKVHVLgx17m';
+
+    const form = document.getElementById('contactForm');
+    const statusArea = document.getElementById('formStatus');
+    const submitButton = document.getElementById('submitButton');
+    const resetButton = document.getElementById('resetButton');
+    const messageInput = document.getElementById('messageInput');
+    const messageCounter = document.getElementById('messageCounter');
+    const websiteInput = document.getElementById('websiteInput');
+
+    function setStatus(type, message) {
+      statusArea.replaceChildren();
+      if (!message) {
+        return;
+      }
+
+      const alertBox = document.createElement('div');
+      alertBox.className = `alert alert-${type} py-2 mb-0`;
+      alertBox.textContent = message;
+      statusArea.appendChild(alertBox);
+    }
+
+    function setSending(sending) {
+      submitButton.disabled = sending;
+      resetButton.disabled = sending;
+
+      if (sending) {
+        submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...';
+      } else {
+        submitButton.textContent = 'Send message';
+      }
+    }
+
+    function updateMessageCounter() {
+      messageCounter.textContent = `${messageInput.value.length} / ${messageInput.maxLength}`;
+    }
+
+    function clearForm() {
+      form.reset();
+      form.classList.remove('was-validated');
+      updateMessageCounter();
+    }
+
+    messageInput.addEventListener('input', updateMessageCounter);
+    updateMessageCounter();
+    form.addEventListener('submit', sendContact);
+
+    resetButton.addEventListener('click', () => {
+      clearForm();
+      setStatus('', '');
+      setSending(false);
+      document.getElementById('nameInput').focus();
+    });
+
+    // Function to create a cookie in the browser
+    function setCookie(name, value, days) {
+      let expires = '';
+      if (days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = '; expires=' + date.toUTCString();
+      }
+      document.cookie = name + '=' + (value || '') + expires + '; path=/; SameSite=Lax';
+    }
+
+    // Function to read a cookie value
+    function getCookie(name) {
+      const nameEQ = name + '=';
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i];
+        while (cookie.charAt(0) === ' ') {
+          cookie = cookie.substring(1, cookie.length);
+        }
+        if (cookie.indexOf(nameEQ) === 0) {
+          return cookie.substring(nameEQ.length, cookie.length);
+        }
+      }
+      return null;
+    }
+
+    function generateUserId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    }
+
+    function getUserId() {
+      let userId = getCookie('userId');
+      if (!userId) {
+        userId = generateUserId();
+        setCookie('userId', userId, 365); // Keep the cookie for one year.
+      }
+      return userId;
+    }
+
     function sendContact(event) {
       event.preventDefault();
 
-      const form = event.currentTarget;
-      const submitButton = event.submitter || form.querySelector('button[type="submit"]');
-      const originalButtonText = submitButton.textContent;
-      submitButton.disabled = true;
-      submitButton.textContent = 'Sending...';
+      form.classList.add('was-validated');
+      if (!form.checkValidity()) {
+        setStatus('warning', 'Please fix the highlighted fields and try again.');
+        const firstInvalid = form.querySelector(':invalid');
+        if (firstInvalid) {
+          firstInvalid.focus();
+        }
+        return;
+      }
 
-      const senderName = document.getElementById('nameInput').value;
-      const senderDiscord = document.getElementById('discordInput').value;
-      const senderEmail = document.getElementById('emailInput').value;
-      const senderMessage = document.getElementById('messageInput').value;
+      // Honeypot: real visitors never fill this off-screen field.
+      if (websiteInput.value.trim() !== '') {
+        setStatus('success', 'Message sent successfully.');
+        clearForm();
+        return;
+      }
+
+      if (!WEBHOOK_URL || WEBHOOK_URL.includes('.../...')) {
+        setStatus('danger', 'This form is not configured yet. Add your Discord webhook URL to enable sending.');
+        return;
+      }
+
+      setStatus('', '');
+      setSending(true);
+
+      const senderName = document.getElementById('nameInput').value.trim();
+      const senderDiscord = document.getElementById('discordInput').value.trim();
+      const senderEmail = document.getElementById('emailInput').value.trim();
+      const senderMessage = document.getElementById('messageInput').value.trim();
+      const userId = getUserId();
 
       const visitorIP = fetch('https://api.ipify.org?format=json')
         .then(response => response.json())
@@ -124,51 +416,6 @@
           console.error('Error:', error);
           return 'Unknown';
         });
-    
- // Función para crear una cookie en el navegador
- // function to create a cookie
-        function setCookie(name, value, days) {
-            var expires = "";
-            if (days) {
-                var date = new Date();
-                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-                expires = "; expires=" + date.toUTCString();
-            }
-            document.cookie = name + "=" + (value || "") + expires + "; path=/; SameSite=Lax";
-        }
-
-        // Función para obtener el valor de una cookie
-        // Function to get the value of a cookie
-        function getCookie(name) {
-            var nameEQ = name + "=";
-            var ca = document.cookie.split(';');
-            for (var i = 0; i < ca.length; i++) {
-                var c = ca[i];
-                while (c.charAt(0) === ' ') {
-                    c = c.substring(1, c.length);
-                }
-                if (c.indexOf(nameEQ) === 0) {
-                    return c.substring(nameEQ.length, c.length);
-                }
-            }
-            return null;
-        }
-
-        function generateUserId() {
-            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-                return window.crypto.randomUUID();
-            }
-            return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-        }
-
-        // Generate a unique identifier if the cookie does not exist
-        var userId = getCookie("userId");
-        if (!userId) {
-            userId = generateUserId();
-            setCookie("userId", userId, 365); // Save the cookie for 1 year
-        }
-
-        console.log("User ID: " + userId);
 
       const userAgent = navigator.userAgent;
       const language = navigator.language;
@@ -177,7 +424,6 @@
       const dateTime = new Date().toLocaleString();
       const screenResolution = `${window.screen.width}x${window.screen.height}`;
       const deviceName = getDeviceName(userAgent);
-
 
       visitorIP.then(ip => {
         const browser = getBrowser(userAgent);
@@ -209,32 +455,29 @@
           ]
         };
 
-        // Replace with your own Discord webhook URL (see README).
-        const webhookUrl = 'https://discord.com/api/webhooks/1316361150035791942/mWZgzhFpJC-aRA7jbsMCu3JHAqku28JC_q8JalyovFDsOelm3SEyFAtFfaKVHVLgx17m';
-
-        fetch(webhookUrl, {
+        return fetch(WEBHOOK_URL, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify(webhookBody)
-        })
-        .then(response => {
-          if (response.ok) {
-            alert('Message sent successfully');
-            window.location.href = 'index.html';
-          } else {
-            submitButton.disabled = false;
-            submitButton.textContent = originalButtonText;
-            alert("Couldn't send the message. Something went wrong!");
-          }
-        })
-        .catch(error => {
-          console.error('Error:', error);
-          submitButton.disabled = false;
-          submitButton.textContent = originalButtonText;
-          alert('Something went wrong!');
         });
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Discord responded with ${response.status}`);
+        }
+
+        setStatus('success', 'Message sent successfully. We will get back to you soon.');
+        clearForm();
+        document.getElementById('nameInput').focus();
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        setStatus('danger', "Couldn't send your message. Check your connection and try again.");
+      })
+      .finally(() => {
+        setSending(false);
       });
     }
 
@@ -275,44 +518,41 @@
       return 'Unknown';
     }
 
-function getDeviceName(userAgent) {
-  const deviceKeywords = [
-    { keyword: 'SM-G532M', name: 'Samsung Galaxy J2 Prime' },
-    { keyword: 'M2010J19SL', name: 'Xiaomi Redmi 9T' },
-    { keyword: 'moto g (8) power)', name: 'Motorola Moto G8 power' },
-    { keyword: 'CPH2207', name: 'OPPO Find X3 Neo' },
-    { keyword: 'sm-a546b', name: 'Samsung Galaxy A54' },
-    { keyword: 'RMX1971', name: 'Realme 5 Pro RMX1971' },
-    { keyword: 'RMX1921', name: 'Realme XT' },
-    { keyword: 'MAR-LX1A', name: 'Huawei P30 lite' },
-    { keyword: 'X671B', name: 'Infinix Note 12 Pro 5G' },
-    { keyword: 'SM-A705FN', name: 'Samsung Galaxy A70' },
-    { keyword: 'M2101K7BNY', name: 'Xiaomi Redmi Note 10S' },
-    { keyword: 'Pixel 3a', name: 'Google Pixel 3A' },
-    { keyword: 'SM-A146P', name: 'Samsung Galaxy A14 5G' },
-    { keyword: "iPhone13,4", "name": "iPhone 13 Pro" },
-    { keyword: "Pixel 6 Pro", "name": "Google Pixel 6 Pro" },
-    { keyword: "OnePlus9T", "name": "OnePlus 9T" },
-    { keyword: "Redmi Note 11", "name": "Xiaomi Redmi Note 11" },
-    { keyword: "Galaxy Z Fold 3", "name": "Samsung Galaxy Z Fold 3" },
-    { keyword: "Sony Xperia 5 III", "name": "Sony Xperia 5 III" },
-    { keyword: "LG Velvet 2", "name": "LG Velvet 2" },
-    { keyword: "ASUS ROG Phone 5", "name": "ASUS ROG Phone 5" },
-    { keyword: "iPad Pro 12.9 (2023)", "name": "iPad Pro 12.9 (2023)" },
-    { keyword: "Mi 11 Lite", name: "Xiaomi Mi 11 Lite" },
-  
-  
-  ];
+    function getDeviceName(userAgent) {
+      const deviceKeywords = [
+        { keyword: 'SM-G532M', name: 'Samsung Galaxy J2 Prime' },
+        { keyword: 'M2010J19SL', name: 'Xiaomi Redmi 9T' },
+        { keyword: 'moto g (8) power)', name: 'Motorola Moto G8 power' },
+        { keyword: 'CPH2207', name: 'OPPO Find X3 Neo' },
+        { keyword: 'sm-a546b', name: 'Samsung Galaxy A54' },
+        { keyword: 'RMX1971', name: 'Realme 5 Pro RMX1971' },
+        { keyword: 'RMX1921', name: 'Realme XT' },
+        { keyword: 'MAR-LX1A', name: 'Huawei P30 lite' },
+        { keyword: 'X671B', name: 'Infinix Note 12 Pro 5G' },
+        { keyword: 'SM-A705FN', name: 'Samsung Galaxy A70' },
+        { keyword: 'M2101K7BNY', name: 'Xiaomi Redmi Note 10S' },
+        { keyword: 'Pixel 3a', name: 'Google Pixel 3A' },
+        { keyword: 'SM-A146P', name: 'Samsung Galaxy A14 5G' },
+        { keyword: 'iPhone13,4', name: 'iPhone 13 Pro' },
+        { keyword: 'Pixel 6 Pro', name: 'Google Pixel 6 Pro' },
+        { keyword: 'OnePlus9T', name: 'OnePlus 9T' },
+        { keyword: 'Redmi Note 11', name: 'Xiaomi Redmi Note 11' },
+        { keyword: 'Galaxy Z Fold 3', name: 'Samsung Galaxy Z Fold 3' },
+        { keyword: 'Sony Xperia 5 III', name: 'Sony Xperia 5 III' },
+        { keyword: 'LG Velvet 2', name: 'LG Velvet 2' },
+        { keyword: 'ASUS ROG Phone 5', name: 'ASUS ROG Phone 5' },
+        { keyword: 'iPad Pro 12.9 (2023)', name: 'iPad Pro 12.9 (2023)' },
+        { keyword: 'Mi 11 Lite', name: 'Xiaomi Mi 11 Lite' }
+      ];
 
-  for (const device of deviceKeywords) {
-    if (userAgent.includes(device.keyword)) {
-      return device.name;
+      for (const device of deviceKeywords) {
+        if (userAgent.includes(device.keyword)) {
+          return device.name;
+        }
+      }
+
+      return 'Unknown device';
     }
-  }
-
-  return 'Unknown device';
-}
-
 
     function getGPU() {
       try {
@@ -333,9 +573,6 @@ function getDeviceName(userAgent) {
         return 'Unknown';
       }
     }
-  
-  
-  
   </script>
 </body>
 </html>
