@@ -6,3 +6,11 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Local environment and tooling
+.env
+.env.*
+!.env.example
+.netlify/
+node_modules/
+npm-debug.log*

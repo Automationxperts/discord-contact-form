@@ -1,0 +1,13 @@
+{
+  "name": "discord-contact-form",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static contact form with a serverless Discord webhook proxy.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate-config.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

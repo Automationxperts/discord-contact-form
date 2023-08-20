@@ -1,0 +1,193 @@
+:root {
+  --discord-blurple: #5865F2;
+  --discord-dark: #2C2F33;
+  --discord-darker: #23272A;
+  --discord-field: #36393F;
+  --discord-text: #F2F3F5;
+  --discord-muted: #B9BBBE;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+  background: radial-gradient(circle at top, #3b3f46 0%, var(--discord-dark) 45%, var(--discord-darker) 100%);
+  color: var(--discord-text);
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  margin: 0;
+}
+
+.container {
+  width: 92%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 14px;
+  background-color: rgba(47, 49, 54, 0.96);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(88, 101, 242, 0.35);
+  border: 1px solid #4f545c;
+}
+
+.form-header {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.form-header h1 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.form-header p {
+  color: var(--discord-muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.form-label {
+  color: var(--discord-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-control {
+  background-color: var(--discord-field);
+  color: var(--discord-text);
+  border: 1px solid #202225;
+}
+
+.form-control::placeholder {
+  color: #8e9297;
+}
+
+.form-control:focus {
+  background-color: var(--discord-field);
+  color: var(--discord-text);
+  border-color: var(--discord-blurple);
+  box-shadow: 0 0 0 0.2rem rgba(88, 101, 242, 0.25);
+}
+
+.was-validated .form-control:invalid:focus {
+  box-shadow: 0 0 0 0.2rem rgba(237, 66, 69, 0.25);
+}
+
+.invalid-feedback {
+  color: #F38688;
+}
+
+.was-validated .form-check-input:invalid ~ .invalid-feedback {
+  display: block;
+}
+
+.form-check-label {
+  color: var(--discord-muted);
+  font-size: 0.85rem;
+}
+
+.form-check-input {
+  background-color: var(--discord-field);
+  border-color: #72767d;
+}
+
+.form-check-input:checked {
+  background-color: var(--discord-blurple);
+  border-color: var(--discord-blurple);
+}
+
+.form-text {
+  color: var(--discord-muted);
+}
+
+.btn-primary {
+  background-color: var(--discord-blurple);
+  border-color: var(--discord-blurple);
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #4752C4;
+  border-color: #4752C4;
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus {
+  box-shadow: 0 0 0 0.2rem rgba(88, 101, 242, 0.35);
+}
+
+.btn-primary:disabled {
+  background-color: #4752C4;
+  border-color: #4752C4;
+  opacity: 0.75;
+}
+
+.btn-secondary {
+  background-color: #4f545c;
+  border-color: #4f545c;
+}
+
+.btn-secondary:hover {
+  background-color: #5d6269;
+  border-color: #5d6269;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status-area {
+  margin-bottom: 18px;
+}
+
+.status-area:empty {
+  display: none;
+}
+
+.status-area .alert {
+  border: 0;
+  font-size: 0.9rem;
+}
+
+.privacy-note {
+  color: var(--discord-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.site-footer {
+  margin-top: 18px;
+  text-align: center;
+  color: #72767d;
+  font-size: 0.78rem;
+}
+
+/* Off-screen honeypot: invisible to people, tempting to bots. */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+
+  .form-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .form-actions .btn {
+    flex: 1 1 100%;
+  }
+}
