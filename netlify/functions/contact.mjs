@@ -130,6 +130,19 @@ function getWebhookUrl() {
   }
 }
 
+function getConfiguredSubjects() {
+  const raw = (process.env.CONTACT_SUBJECTS || '').trim();
+  if (!raw) {
+    return null;
+  }
+
+  const subjects = (raw.includes('|') ? raw.split('|') : raw.split(','))
+    .map((subject) => subject.trim())
+    .filter((subject) => subject && subject.length <= 80);
+
+  return subjects.length > 0 ? subjects : null;
+}
+
 function parseBody(event) {
   if (!event.body) {
     return {};
@@ -152,7 +165,9 @@ function validatePayload(body) {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const mobile = typeof body.mobile === 'string' ? body.mobile.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
+  const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
+  const configuredSubjects = getConfiguredSubjects();
   const invalid = [];
 
   if (!name || name.length > 100) {
@@ -164,6 +179,9 @@ function validatePayload(body) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
     invalid.push('email');
   }
+  if (!subject || subject.length > 80 || (configuredSubjects && !configuredSubjects.includes(subject))) {
+    invalid.push('subject');
+  }
   if (!message || message.length > 1000) {
     invalid.push('message');
   }
@@ -171,7 +189,7 @@ function validatePayload(body) {
     invalid.push('consent');
   }
 
-  return { name, mobile, email, message, invalid };
+  return { name, mobile, email, subject, message, invalid };
 }
 
 export const handler = async (event) => {
@@ -226,7 +244,7 @@ export const handler = async (event) => {
     return jsonResponse(200, { ok: true }, origin);
   }
 
-  const { name, mobile, email, message, invalid } = validatePayload(body);
+  const { name, mobile, email, subject, message, invalid } = validatePayload(body);
   if (invalid.length > 0) {
     return jsonResponse(400, { error: 'invalid_fields', fields: invalid }, origin);
   }
@@ -249,6 +267,7 @@ export const handler = async (event) => {
           { name: 'Name', value: clip(name, 256) },
           { name: 'Mobile Number', value: clip(mobile, 32) },
           { name: 'Email', value: clip(email, 254) },
+          { name: 'Subject', value: clip(subject, 80) },
           { name: 'Message', value: clip(message, 1000) },
           { name: 'IP Address', value: clientIp },
           { name: 'User Agent', value: userAgent },

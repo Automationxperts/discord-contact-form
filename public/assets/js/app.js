@@ -1,9 +1,22 @@
 (function () {
   'use strict';
 
+  const DEFAULT_SUBJECTS = [
+    'General Inquiry',
+    'Technical Support',
+    'Billing',
+    'Sales',
+    'Feedback',
+    'Bug Report',
+    'Partnership',
+    'Other'
+  ];
+
   const config = window.APP_CONFIG || {};
   const configuredEndpoint = typeof config.contactEndpoint === 'string' ? config.contactEndpoint.trim() : '';
   const isGitHubPages = /\.github\.io$/i.test(window.location.hostname);
+  const params = new URLSearchParams(window.location.search);
+  const isEmbedMode = params.get('embed') === '1';
 
   // Netlify serves the function on the same origin. GitHub Pages has no
   // serverless runtime, so its build sets contactEndpoint to the Netlify URL.
@@ -15,9 +28,113 @@
   const statusArea = document.getElementById('formStatus');
   const submitButton = document.getElementById('submitButton');
   const resetButton = document.getElementById('resetButton');
+  const subjectInput = document.getElementById('subjectInput');
   const messageInput = document.getElementById('messageInput');
   const messageCounter = document.getElementById('messageCounter');
   const websiteInput = document.getElementById('websiteInput');
+
+  function normalizeSubjects(value) {
+    const source = Array.isArray(value)
+      ? value
+      : typeof value === 'string'
+        ? (value.includes('|') ? value.split('|') : value.split(','))
+        : [];
+    const seen = new Set();
+    const subjects = [];
+
+    for (const item of source) {
+      const subject = String(item || '').trim();
+      if (!subject || subject.length > 80 || seen.has(subject)) {
+        continue;
+      }
+
+      seen.add(subject);
+      subjects.push(subject);
+
+      if (subjects.length >= 20) {
+        break;
+      }
+    }
+
+    return subjects;
+  }
+
+  const querySubjects = params.get('subjects');
+  const subjectOptions = normalizeSubjects(
+    querySubjects
+      ? (querySubjects.includes('|') ? querySubjects.split('|') : querySubjects.split(','))
+      : (config.subjects || DEFAULT_SUBJECTS)
+  );
+  const availableSubjects = subjectOptions.length > 0
+    ? subjectOptions
+    : normalizeSubjects(DEFAULT_SUBJECTS);
+
+  function applyEmbedOptions() {
+    if (isEmbedMode) {
+      document.body.classList.add('embed-mode');
+    }
+
+    const title = params.get('title');
+    if (title) {
+      document.querySelector('.form-header h1').textContent = title;
+    }
+
+    const subtitle = params.get('subtitle');
+    if (subtitle) {
+      document.querySelector('.form-header p').textContent = subtitle;
+    }
+  }
+
+  function populateSubjects() {
+    subjectInput.replaceChildren();
+
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Select a category';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.defaultSelected = true;
+    subjectInput.appendChild(placeholder);
+
+    for (const subject of availableSubjects) {
+      const option = document.createElement('option');
+      option.value = subject;
+      option.textContent = subject;
+      subjectInput.appendChild(option);
+    }
+  }
+
+  let embedHeightFrame = 0;
+
+  function postEmbedHeight() {
+    if (!isEmbedMode || window.parent === window) {
+      return;
+    }
+
+    const height = Math.ceil(document.body.getBoundingClientRect().height);
+    window.parent.postMessage({ type: 'discord-contact-form:height', height }, '*');
+  }
+
+  function scheduleEmbedHeight() {
+    if (!isEmbedMode) {
+      return;
+    }
+
+    window.cancelAnimationFrame(embedHeightFrame);
+    embedHeightFrame = window.requestAnimationFrame(postEmbedHeight);
+  }
+
+  applyEmbedOptions();
+  populateSubjects();
+
+  if (isEmbedMode) {
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(scheduleEmbedHeight).observe(document.body);
+    }
+    window.addEventListener('load', scheduleEmbedHeight);
+    window.addEventListener('resize', scheduleEmbedHeight);
+    scheduleEmbedHeight();
+  }
 
   function setStatus(type, message) {
     statusArea.replaceChildren();
@@ -242,6 +359,7 @@
       name: document.getElementById('nameInput').value.trim(),
       mobile: document.getElementById('discordInput').value.trim(),
       email: document.getElementById('emailInput').value.trim(),
+      subject: subjectInput.value.trim(),
       message: document.getElementById('messageInput').value.trim(),
       consent: true,
       website: websiteInput.value,

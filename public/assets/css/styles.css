@@ -72,7 +72,30 @@ body {
   box-shadow: 0 0 0 0.2rem rgba(88, 101, 242, 0.25);
 }
 
-.was-validated .form-control:invalid:focus {
+.form-select {
+  background-color: var(--discord-field);
+  color: var(--discord-text);
+  border: 1px solid #202225;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23F2F3F5' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+}
+
+.form-select:focus {
+  background-color: var(--discord-field);
+  color: var(--discord-text);
+  border-color: var(--discord-blurple);
+  box-shadow: 0 0 0 0.2rem rgba(88, 101, 242, 0.25);
+}
+
+.form-select option {
+  background-color: var(--discord-field);
+  color: var(--discord-text);
+}
+
+.was-validated .form-control:invalid:focus,
+.was-validated .form-select:invalid:focus {
   box-shadow: 0 0 0 0.2rem rgba(237, 66, 69, 0.25);
 }
 
@@ -176,6 +199,24 @@ body {
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* Compact mode used when the form is embedded in an iframe. */
+body.embed-mode {
+  min-height: 0;
+  padding: 10px;
+  background: transparent;
+}
+
+body.embed-mode .container {
+  width: 100%;
+  max-width: 100%;
+  padding: 22px;
+  box-shadow: none;
+}
+
+body.embed-mode .site-footer {
+  display: none;
 }
 
 @media (max-width: 480px) {

@@ -47,6 +47,14 @@
       </div>
 
       <div class="mb-3">
+        <label for="subjectInput" class="form-label">Subject</label>
+        <select class="form-select" id="subjectInput" name="subject" required>
+          <option value="" selected disabled>Select a category</option>
+        </select>
+        <div class="invalid-feedback">Please choose a subject.</div>
+      </div>
+
+      <div class="mb-3">
         <label for="messageInput" class="form-label">Message</label>
         <textarea class="form-control" id="messageInput" name="message" rows="4" maxlength="1000" aria-describedby="messageCounter" placeholder="How can we help?" required></textarea>
         <div class="invalid-feedback">Please enter a message (up to 1000 characters).</div>

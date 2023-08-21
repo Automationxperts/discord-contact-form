@@ -33,6 +33,7 @@ jobs:
         run: node scripts/generate-config.mjs
         env:
           CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+          CONTACT_SUBJECTS: ${{ vars.CONTACT_SUBJECTS }}
 
       - name: Verify GitHub Pages endpoint is configured
         run: |

@@ -4,4 +4,14 @@
  */
 window.APP_CONFIG = {
   contactEndpoint: "",
+  subjects: [
+    "General Inquiry",
+    "Technical Support",
+    "Billing",
+    "Sales",
+    "Feedback",
+    "Bug Report",
+    "Partnership",
+    "Other"
+  ],
 };
